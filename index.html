@@ -24,7 +24,6 @@
       --muted: rgba(122,43,98,.70);
 
       --shadow: 0 22px 70px rgba(122,43,98,.18);
-
       --noBg: rgba(255,255,255,.82);
       --noStroke: rgba(122,43,98,.14);
     }
@@ -47,7 +46,6 @@
       overflow-x: hidden;
     }
 
-    /* soft premium haze */
     body:before{
       content:"";
       position:fixed;
@@ -62,7 +60,6 @@
       z-index:0;
     }
 
-    /* vignette (reduced) */
     body:after{
       content:"";
       position:fixed;
@@ -78,7 +75,7 @@
       opacity:.18;
     }
 
-    /* floating background layer */
+    /* floating background */
     #bgFloat{
       position:fixed;
       inset:0;
@@ -100,6 +97,41 @@
       from{ transform: translateY(0) translateX(0) scale(.95); opacity:.02; }
       10%{ opacity:.11; }
       to{ transform: translateY(-120vh) translateX(40px) scale(1.05); opacity:0; }
+    }
+
+    /* ===== Floating lyrics (many, side-only, avoids center) ===== */
+    #lyricLayer{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;  /* above bgFloat (1), below card (10) */
+      overflow: hidden;
+    }
+    .lyricFloat{
+      position: absolute;
+      left: 0;
+      top: 0;
+      white-space: nowrap;
+      user-select: none;
+
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+
+      /* ✅ bit transparent but readable */
+      color: rgba(122,43,98,.45);
+      text-shadow: 0 10px 26px rgba(255,77,160,.10);
+
+      opacity: 0;
+      will-change: transform, opacity;
+
+      animation: lyricRise linear forwards;
+    }
+    @keyframes lyricRise{
+      0%   { transform: translate3d(0, 30px, 0) rotate(var(--rot)) scale(var(--sc)); opacity: 0; }
+      10%  { opacity: var(--op); }
+      80%  { opacity: var(--op); }
+      100% { transform: translate3d(var(--dx), calc(-120vh), 0) rotate(var(--rot)) scale(var(--sc)); opacity: 0; }
     }
 
     /* card */
@@ -128,7 +160,6 @@
       filter: saturate(1.06) contrast(1.03);
     }
 
-    /* animated border glow */
     .card:before{
       content:"";
       position:absolute;
@@ -176,7 +207,6 @@
       color:rgba(122,43,98,.78);
     }
 
-    /* heading */
     h1{
       margin: 8px 0;
       font-family: "Dancing Script", cursive;
@@ -196,10 +226,7 @@
       padding: 0 8px;
     }
     @media (min-width: 768px) {
-      h1 {
-        font-size: clamp(34px, 4.5vw, 60px);
-        margin: 12px 0 10px;
-      }
+      h1 { font-size: clamp(34px, 4.5vw, 60px); margin: 12px 0 10px; }
     }
 
     .hint{
@@ -232,12 +259,7 @@
       padding: 14px;
     }
     @media (min-width: 768px) {
-      .playArea {
-        width: min(92vw, 600px);
-        height: 300px;
-        border-radius: 24px;
-        padding: 18px;
-      }
+      .playArea { width: min(92vw, 600px); height: 300px; border-radius: 24px; padding: 18px; }
     }
     .playArea:before{
       content:"";
@@ -261,9 +283,7 @@
       z-index: 2;
       flex-wrap: wrap;
     }
-    @media (min-width: 768px) {
-      .btnRow { gap: 18px; }
-    }
+    @media (min-width: 768px) { .btnRow { gap: 18px; } }
 
     button{
       border: 0;
@@ -281,19 +301,13 @@
       font-family: "Manrope", sans-serif;
       font-weight: 800;
       font-size: 16px;
+      z-index: 12;
     }
-    @media (min-width: 768px) {
-      button {
-        width: 156px;
-        height: 52px;
-        font-size: 16px;
-      }
-    }
+    @media (min-width: 768px) { button { width: 156px; height: 52px; font-size: 16px; } }
     button:focus-visible{
       box-shadow: 0 0 0 3px rgba(255,77,160,.22), 0 18px 40px rgba(122,43,98,.18);
     }
 
-    /* YES */
     .yes{
       --ys: 1;
       --glow: 0.30;
@@ -404,16 +418,6 @@
           transparent calc(20% - var(--crack-6)),
           rgba(122, 43, 98, 0.15) calc(20% - var(--crack-6)) calc(20.5% - var(--crack-6)),
           transparent calc(20.5% - var(--crack-6))),
-        radial-gradient(circle at 40% 60%,
-          transparent 0%,
-          transparent calc(40% - var(--crack-1)),
-          rgba(122, 43, 98, 0.3) calc(40% - var(--crack-1)) calc(41% - var(--crack-1)),
-          transparent calc(41% - var(--crack-1))),
-        radial-gradient(circle at 65% 35%,
-          transparent 0%,
-          transparent calc(35% - var(--crack-2)),
-          rgba(122, 43, 98, 0.25) calc(35% - var(--crack-2)) calc(36% - var(--crack-2)),
-          transparent calc(36% - var(--crack-2))),
         radial-gradient(circle at 50% 50%,
           rgba(255, 255, 255, 0.1) 0%,
           transparent 70%);
@@ -488,7 +492,7 @@
     }
     .replayBtn:hover{ transform: translateY(-1px); box-shadow: 0 16px 40px rgba(122,43,98,.12); }
 
-    /* Celebration Modal */
+    /* Celebration modal */
     .modal{
       position:fixed;
       inset:0;
@@ -511,13 +515,10 @@
       animation: modalIn .45s ease forwards;
       position: relative;
     }
-    @media (min-width: 768px) {
-      .modalCard { width: min(520px, 92vw); }
-    }
+    @media (min-width: 768px) { .modalCard { width: min(520px, 92vw); } }
     .gifWrap{ width:100%; background:rgba(255,255,255,.40); position: relative; }
     .gifWrap img{ width:100%; display:block; }
 
-    /* ✅ Stamp overlay ON the GIF */
     .gifStamp{
       position:absolute;
       right:12px;
@@ -595,6 +596,7 @@
       border-radius:999px;
       font-family: "Manrope", sans-serif;
       font-size: 14px;
+      cursor:pointer;
     }
 
     /* sparkles */
@@ -637,7 +639,7 @@
       100%{ opacity:0; }
     }
 
-    /* stamp (still used as a quick screen effect; optional) */
+    /* stamp */
     #stamp{
       position:fixed;
       left:50%;
@@ -768,30 +770,12 @@
   <div id="bgFloat" aria-hidden="true"></div>
   <canvas id="fx"></canvas>
 
-  <!-- Sounds -->
-  <audio id="bgMusic" preload="auto" loop>
-    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8c2e2fe0f7.mp3?filename=romantic-piano-112191.mp3" type="audio/mpeg">
-  </audio>
-  <audio id="noClickSfx" preload="auto">
-    <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_3b0d0d5b8f.mp3?filename=click-124467.mp3" type="audio/mpeg">
-  </audio>
-  <audio id="crackSfx" preload="auto">
-    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4c0e10f63a.mp3?filename=glass-break-140997.mp3" type="audio/mpeg">
-  </audio>
-  <audio id="applauseSfx" preload="auto">
-    <source src="https://cdn.pixabay.com/download/audio/2022/03/09/audio_2dce0c1d89.mp3?filename=applause-124467.mp3" type="audio/mpeg">
-  </audio>
-  <audio id="glassCrackSfx" preload="auto">
-    <source src="https://cdn.pixabay.com/download/audio/2021/10/31/audio_0b5466c5a3.mp3?filename=glass-cracking-6391.mp3" type="audio/mpeg">
-  </audio>
-  <audio id="celebrationMusic" preload="auto" loop>
-    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8c2e2fe0f7.mp3?filename=romantic-piano-112191.mp3" type="audio/mpeg">
-  </audio>
+  <div id="lyricLayer" aria-hidden="true"></div>
 
   <div id="sparkleLayer" aria-hidden="true"></div>
   <div id="flash" aria-hidden="true"></div>
 
-  <!-- (Optional) quick screen stamp effect -->
+  <!-- stamp -->
   <div id="stamp" aria-hidden="true">
     <div class="stampRing">Approved</div>
     <div class="stampName">By Numo</div>
@@ -803,8 +787,6 @@
     <div class="modalCard">
       <div class="gifWrap">
         <img alt="Celebration GIF" src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif">
-
-        <!-- ✅ Your requested stamp ON the GIF -->
         <div class="gifStamp" aria-hidden="true">
           <div class="gifStampTop">CHANCE GRANTED</div>
           <div class="gifStampMid">APPROVED</div>
@@ -813,8 +795,8 @@
       </div>
 
       <div class="modalBody">
-        <div class="modalTitle">Thank you Numo</div>
-        <div class="modalHint">I knew I deserved a chance</div>
+        <div class="modalTitle">Okay… deal 😌</div>
+        <div class="modalHint">Thank you for the chance. I won't disappoint you.</div>
         <button class="closeBtn" id="closeModalBtn" type="button">Close</button>
       </div>
     </div>
@@ -825,7 +807,7 @@
       <div class="badge">Numo • A Special Request</div>
     </div>
 
-    <h1>Numo, do you think i deserve a chance</h1>
+    <h1>Numo... do you think I deserve a chance?</h1>
     <div class="hint">Be honest… don’t overthink it 👀</div>
 
     <div class="stage">
@@ -842,18 +824,21 @@
   </div>
 
   <script>
+    // ✅ Updated NO messages (your exact list)
     const noMessages = [
       "Hmm… you sure? 😌",
-      "Don’t act tough Numo 😏",
-      "You are kinder than this ",
-      "Be honest… you smiled a little 😂",
-      "Okay but I’m kinda adorable",
-      "Do you want to reconsider? My heart is pleading 😭",
-      "Last chance to be nice",
-      "Okay… final answer? 😅"
+      "Don't act tough Numo 😂",
+      "Don’t make me beggg 😭",
+      "You’re really testing me 😅",
+      "Don't you have heart 😔",
+      "This is bullying (to me) 😂",
+      "Alright… I’m serious about this 👀",
+      "Last tease… promise 😌",
+      "Okay. Real answer time."
     ];
 
-    const yesMessage = "I knew it 😌 you just made my day.";
+    // ✅ Updated YES message (and modal hint)
+    const yesMessage = "Thank you for the chance. I’ll prove it with actions, not words.";
     const endNoMessage = "Alright… only one option left 😌";
     const yesTexts = ["Yes", "Yes 😌", "YES 😳", "Okay yes 😂", "Fine YES 😤"];
 
@@ -868,12 +853,6 @@
     const gifModal = document.getElementById("gifModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
 
-    const bgMusic = document.getElementById("bgMusic");
-    const noClickSfx = document.getElementById("noClickSfx");
-    const crackSfx = document.getElementById("crackSfx");
-    const applauseSfx = document.getElementById("applauseSfx");
-    const glassCrackSfx = document.getElementById("glassCrackSfx");
-    const celebrationMusic = document.getElementById("celebrationMusic");
     const sparkleLayer = document.getElementById("sparkleLayer");
     const flash = document.getElementById("flash");
     const stamp = document.getElementById("stamp");
@@ -883,6 +862,105 @@
     let sparkleInterval;
     let numoTextInterval;
 
+    // ===== Floating lyrics (many, side-only, avoids center) =====
+    const lyricLayer = document.getElementById("lyricLayer");
+    const lyricText = "All I dream of is your eyes";
+
+    let lyricInterval;
+    let lyricActive = true;
+
+    function getSafeZone(){
+      const r = card.getBoundingClientRect();
+      const padX = 90; // wider "no overlap" area
+      const padY = 90;
+      return {
+        left: r.left - padX,
+        right: r.right + padX,
+        top: r.top - padY,
+        bottom: r.bottom + padY
+      };
+    }
+
+    function pickSidePosition(){
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const safe = getSafeZone();
+
+      // side bands (left 22% and right 22%)
+      const leftBandMax = Math.max(140, w * 0.22);
+      const rightBandMin = Math.min(w - 140, w * 0.78);
+
+      const useLeft = Math.random() < 0.5;
+
+      let x = useLeft
+        ? Math.random() * leftBandMax
+        : rightBandMin + Math.random() * (w - rightBandMin);
+
+      let y = h + 40 + Math.random() * 140;
+
+      // force away from safe zone (extra protection)
+      if(x > safe.left && x < safe.right){
+        x = (x < w/2) ? safe.left - 80 : safe.right + 80;
+      }
+
+      return { x, y };
+    }
+
+    function spawnLyric(){
+      if(!lyricActive) return;
+
+      const el = document.createElement("div");
+      el.className = "lyricFloat";
+      el.textContent = lyricText;
+
+      const { x, y } = pickSidePosition();
+
+      const size = 13 + Math.random() * 10;        // 13–23px
+      const dur  = 6000 + Math.random() * 5200;     // 6–11s
+      const op   = 0.30 + Math.random() * 0.18;     // ✅ readable transparency
+      const rot  = (Math.random() * 10 - 5).toFixed(1) + "deg";
+      const sc   = (0.92 + Math.random() * 0.22).toFixed(2);
+      const dx   = (Math.random() * 90 - 45).toFixed(0) + "px";
+
+      el.style.left = x + "px";
+      el.style.top  = y + "px";
+      el.style.fontSize = size + "px";
+      el.style.animationDuration = dur + "ms";
+
+      el.style.setProperty("--op", op.toFixed(2));
+      el.style.setProperty("--rot", rot);
+      el.style.setProperty("--sc", sc);
+      el.style.setProperty("--dx", dx);
+
+      lyricLayer.appendChild(el);
+      setTimeout(() => { if(el.parentNode) el.remove(); }, dur + 300);
+    }
+
+    function startLyrics(){
+      lyricActive = true;
+      // small burst initially
+      for(let i=0;i<12;i++){
+        setTimeout(spawnLyric, i * 140);
+      }
+      // spawn rate (lower = more dense)
+      lyricInterval = setInterval(spawnLyric, 260);
+    }
+
+    function stopLyrics(){
+      lyricActive = false;
+      clearInterval(lyricInterval);
+
+      const els = lyricLayer.querySelectorAll(".lyricFloat");
+      els.forEach((el) => {
+        el.animate(
+          [{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }],
+          { duration: 450, easing: "ease-out", fill: "forwards" }
+        );
+        setTimeout(() => { if(el.parentNode) el.remove(); }, 520);
+      });
+    }
+
+    // Floating icons
     function spawnFloat(){
       const el = document.createElement("div");
       el.className = "floatItem";
@@ -897,40 +975,7 @@
     }
     setInterval(spawnFloat, 450);
 
-    let musicArmed = false;
-    function armMusicOnce(){
-      if(musicArmed) return;
-      musicArmed = true;
-      bgMusic.volume = 0.55;
-      bgMusic.play().catch(()=>{});
-    }
-    window.addEventListener("pointerdown", armMusicOnce, { once:true });
-
-    function playNoSfx(){
-      try{ noClickSfx.currentTime = 0; noClickSfx.volume = 0.8; noClickSfx.play(); }catch(e){}
-    }
-    function playCrack(){
-      try{ crackSfx.currentTime = 0; crackSfx.volume = 0.95; crackSfx.play(); }catch(e){}
-    }
-    function playGlassCrack(){
-      try{
-        glassCrackSfx.currentTime = 0;
-        glassCrackSfx.volume = 0.6;
-        glassCrackSfx.play();
-      }catch(e){}
-    }
-    function playApplause(){
-      try{ applauseSfx.currentTime = 0; applauseSfx.volume = 0.9; applauseSfx.play(); }catch(e){}
-    }
-    function startCelebrationMusic(){
-      try{
-        celebrationMusic.currentTime = 0;
-        celebrationMusic.volume = 0.7;
-        celebrationMusic.loop = true;
-        celebrationMusic.play();
-      }catch(e){}
-    }
-
+    // YES growth
     let yesScale = 1;
     let yesGlow = 0.30;
     function setYesVisuals(){
@@ -955,6 +1000,7 @@
       );
     }
 
+    // Hover pull on YES
     yesBtn.addEventListener("mousemove", (e) => {
       const r = yesBtn.getBoundingClientRect();
       const dx = (e.clientX - (r.left + r.width/2)) / (r.width/2);
@@ -966,6 +1012,7 @@
       yesBtn.style.transform = `scale(${yesScale})`;
     });
 
+    // Sparkles
     function spawnSparkles(durationMs = 5500){
       const start = Date.now();
       const words = ["Numo ✨", "Numo ✦"];
@@ -995,7 +1042,7 @@
       const numoText = document.createElement("div");
       numoText.className = "numo-celebration";
 
-      const texts = ["NUMO", "Numo 😌", "Numo ✨", "okay 👀", "cute 😂"];
+      const texts = ["NUMO", "Numo 😌", "Numo ✨", "Numo 👀"];
       numoText.textContent = texts[Math.floor(Math.random()*texts.length)];
 
       const size = 18 + Math.random() * 22;
@@ -1012,6 +1059,7 @@
       setTimeout(() => { if (numoText.parentNode) numoText.remove(); }, travelTime + 500);
     }
 
+    // Flash + stamp
     function flashScreen(){
       flash.classList.remove("flashOn");
       void flash.offsetWidth;
@@ -1030,13 +1078,16 @@
       }, stayMs);
     }
 
+    // Modal
     function showGifModal(){ gifModal.style.display = "grid"; }
     function hideGifModal(){ gifModal.style.display = "none"; }
     closeModalBtn.addEventListener("click", hideGifModal);
     gifModal.addEventListener("click", (e) => { if(e.target === gifModal) hideGifModal(); });
 
+    // Fireworks canvas
     const canvas = document.getElementById("fx");
     const ctx = canvas.getContext("2d");
+
     function resizeCanvas(){
       const dpr = window.devicePixelRatio || 1;
       canvas.width = window.innerWidth * dpr;
@@ -1142,7 +1193,6 @@
 
     function startContinuousCelebration() {
       celebrationActive = true;
-      startCelebrationMusic();
 
       fireworksInterval = setInterval(() => {
         if (!celebrationActive) return;
@@ -1171,15 +1221,9 @@
       clearInterval(fireworksInterval);
       clearInterval(sparkleInterval);
       clearInterval(numoTextInterval);
-
-      if (celebrationMusic) {
-        const fadeOut = setInterval(() => {
-          if (celebrationMusic.volume > 0.1) celebrationMusic.volume -= 0.05;
-          else { celebrationMusic.pause(); clearInterval(fadeOut); }
-        }, 100);
-      }
     }
 
+    // NO button cracking + moving + shatter
     let noCount = 0;
     let noIsAbsolute = false;
     let crackLevels = [0, 0, 0, 0, 0, 0];
@@ -1199,7 +1243,7 @@
     }
 
     function updateGlassCracks() {
-      const baseProgress = noCount / 8;
+      const baseProgress = noCount / 9;
 
       crackLevels = crackLevels.map((level, i) => {
         const startThreshold = i * 0.1;
@@ -1302,9 +1346,6 @@
     }
 
     function shatterNo(){
-      playCrack();
-      playGlassCrack();
-
       const areaRect = playArea.getBoundingClientRect();
       const r = noBtn.getBoundingClientRect();
       const x = r.left - areaRect.left;
@@ -1362,12 +1403,8 @@
     noBtn.addEventListener("click", () => {
       if(noBtn.style.display === "none") return;
 
-      armMusicOnce();
-      playNoSfx();
-      if(noCount >= 2) playGlassCrack();
-
       noCount += 1;
-      if(noCount > 8) return;
+      if(noCount > 9) return;
 
       msg.textContent = noMessages[noCount - 1];
 
@@ -1394,7 +1431,7 @@
         ensureNoAbsolute();
         moveNoButton();
 
-        if(noCount === 8){
+        if(noCount === 9){
           setTimeout(() => {
             shatterNo();
             setTimeout(() => { final.textContent = endNoMessage; }, 520);
@@ -1404,8 +1441,8 @@
     });
 
     yesBtn.addEventListener("click", () => {
-      armMusicOnce();
-      playApplause();
+      stopLyrics(); // ✅ stop the side-floating lyrics when YES is pressed
+
       startContinuousCelebration();
 
       card.classList.add("zoom");
@@ -1419,7 +1456,7 @@
       }, 250);
 
       final.innerHTML = `
-        <div style="margin-top:8px;">That was cute 😌</div>
+        <div style="margin-top:8px;"></div>
         <button class="replayBtn" id="replayBtn" type="button">Replay 😏</button>
       `;
       document.getElementById("replayBtn").addEventListener("click", () => location.reload());
@@ -1432,6 +1469,9 @@
       flashScreen();
       showApprovalStamp();
     });
+
+    // start the lyric rain immediately
+    startLyrics();
 
     updateGlassCracks();
     document.addEventListener('touchstart', function() {}, {passive: true});
